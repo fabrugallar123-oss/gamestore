@@ -26,7 +26,9 @@ def _build_database_url() -> str:
     if not raw_url:
         return f"sqlite:///{DEFAULT_SQLITE_PATH.as_posix()}"
     if raw_url.startswith("postgres://"):
-        return raw_url.replace("postgres://", "postgresql://", 1)
+        return raw_url.replace("postgres://", "postgresql+psycopg://", 1)
+    if raw_url.startswith("postgresql://"):
+        return raw_url.replace("postgresql://", "postgresql+psycopg://", 1)
     return raw_url
 
 
